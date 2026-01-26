@@ -1,65 +1,196 @@
 /**
- * Lab 1413: Leadership Questions
+ * Lab 1413: Leadership Questions (Behavioral Interview)
  *
  * CONCEPT:
- * Leadership Questions - comprehensive implementation and hands-on practice.
- * This lab provides practical experience with real-world scenarios.
+ * Leadership questions assess your ability to guide, influence, and
+ * drive results. Use STAR method to structure your answers.
  *
  * BULLET POINTS:
- * - Understanding Leadership Questions fundamentals
- * - Implementation patterns and best practices
- * - Integration with existing systems
- * - Error handling and edge cases
- * - Performance considerations
+ * - STAR method
+ * - Leadership examples
+ * - Initiative stories
+ * - Influence without authority
  *
  * EXAMPLES:
- * Real-world applications and use cases for Leadership Questions.
+ * - Common questions
+ * - Answer frameworks
  */
 
-// Core implementation
-class LeadershipQuestionsHandler {
-  constructor() {
-    // Initialize handler
-  }
+// ============================================
+// 1. STAR Method
+// ============================================
 
-  async execute(): Promise<void> {
-    // Main execution logic
-    console.log('Executing Leadership Questions');
-  }
+const STAR_METHOD = {
+  S: {
+    name: 'Situation',
+    description: 'Set the context and background',
+    tips: ['Be specific', 'Keep it brief', 'Relevant to question'],
+  },
+  T: {
+    name: 'Task',
+    description: 'Describe your responsibility',
+    tips: ['Your specific role', 'What was expected', 'Challenges faced'],
+  },
+  A: {
+    name: 'Action',
+    description: 'Explain what you did',
+    tips: ['Focus on YOUR actions', 'Be specific', 'Show thought process'],
+  },
+  R: {
+    name: 'Result',
+    description: 'Share the outcome',
+    tips: ['Quantify if possible', 'What you learned', 'Impact on team/company'],
+  },
+};
 
-  async validate(): Promise<boolean> {
-    // Validation logic
-    return true;
-  }
+// ============================================
+// 2. Leadership Questions
+// ============================================
+
+interface BehavioralQuestion {
+  question: string;
+  whatTheyWant: string;
+  starTips: {
+    situation: string;
+    task: string;
+    action: string;
+    result: string;
+  };
 }
+
+const LEADERSHIP_QUESTIONS: BehavioralQuestion[] = [
+  {
+    question: 'Tell me about a time you led a project or initiative.',
+    whatTheyWant: 'Leadership ability, planning, execution',
+    starTips: {
+      situation: 'Project context, team size, timeline',
+      task: 'Your leadership role and goals',
+      action: 'How you organized, delegated, motivated',
+      result: 'Project outcome, team growth, lessons',
+    },
+  },
+  {
+    question: 'Describe a time you influenced others without authority.',
+    whatTheyWant: 'Persuasion, collaboration, soft skills',
+    starTips: {
+      situation: 'Cross-team or stakeholder scenario',
+      task: 'What you needed to achieve',
+      action: 'How you built consensus, presented data',
+      result: 'Buy-in achieved, relationship built',
+    },
+  },
+  {
+    question: 'Tell me about a time you took initiative.',
+    whatTheyWant: 'Proactivity, ownership, impact',
+    starTips: {
+      situation: 'Problem or opportunity you identified',
+      task: 'What needed to be done',
+      action: 'Steps you took without being asked',
+      result: 'Improvement, recognition, adoption',
+    },
+  },
+  {
+    question: 'Describe a time you mentored someone.',
+    whatTheyWant: 'Teaching ability, patience, investment in others',
+    starTips: {
+      situation: 'Who you mentored and why',
+      task: 'Skills or knowledge to transfer',
+      action: 'Your mentoring approach',
+      result: 'Mentee growth, your learning',
+    },
+  },
+  {
+    question: 'Tell me about a difficult decision you made.',
+    whatTheyWant: 'Decision-making, judgment, accountability',
+    starTips: {
+      situation: 'Context and constraints',
+      task: 'Decision you needed to make',
+      action: 'How you gathered info, weighed options',
+      result: 'Outcome and what you learned',
+    },
+  },
+];
+
+// ============================================
+// 3. Leadership Qualities to Demonstrate
+// ============================================
+
+const LEADERSHIP_QUALITIES = {
+  vision: 'Setting direction and goals',
+  communication: 'Clear, inspiring messaging',
+  delegation: 'Empowering others effectively',
+  accountability: 'Taking ownership of outcomes',
+  adaptability: 'Adjusting to changing situations',
+  empathy: 'Understanding team needs',
+  decisiveness: 'Making timely decisions',
+  integrity: 'Acting ethically and consistently',
+};
+
+// ============================================
+// 4. Tips for Leadership Answers
+// ============================================
+
+const ANSWER_TIPS = [
+  'Use "I" not "we" - show YOUR contribution',
+  'Quantify results when possible',
+  'Show self-awareness and learning',
+  'Be honest about challenges',
+  'Keep answers 2-3 minutes',
+  'Practice but don\'t memorize',
+  'Have 3-5 leadership stories ready',
+  'Tailor stories to the role',
+];
+
+// ============================================
+// 5. Example Usage
+// ============================================
+
+function reviewLeadershipQuestions(): void {
+  console.log('='.repeat(50));
+  console.log('👔 LEADERSHIP QUESTIONS - BEHAVIORAL INTERVIEW');
+  console.log('='.repeat(50));
+
+  // STAR
+  console.log('\n1️⃣ STAR Method:\n');
+  Object.entries(STAR_METHOD).forEach(([letter, info]) => {
+    console.log(`   ${letter} - ${info.name}: ${info.description}`);
+  });
+
+  // Questions
+  console.log('\n2️⃣ Common Questions:\n');
+  LEADERSHIP_QUESTIONS.slice(0, 3).forEach((q, i) => {
+    console.log(`   Q${i + 1}: ${q.question}`);
+    console.log(`   They want: ${q.whatTheyWant}\n`);
+  });
+
+  // Qualities
+  console.log('3️⃣ Qualities to Demonstrate:\n');
+  Object.entries(LEADERSHIP_QUALITIES).slice(0, 4).forEach(([q, desc]) => {
+    console.log(`   • ${q}: ${desc}`);
+  });
+}
+
+// Run review
+reviewLeadershipQuestions();
 
 /**
  * EXERCISE:
- * 1. Implement the core functionality for Leadership Questions
- * 2. Add comprehensive error handling
- * 3. Write unit tests for all methods
- * 4. Optimize for performance
- * 5. Document the implementation
- */
-
-/**
- * CODING QUESTIONS & SOLUTIONS:
- * 
- * Q1: How would you implement Leadership Questions?
- * A1: See the implementation above with proper patterns.
- *
- * Q2: What are the key considerations?
- * A2: Error handling, performance, maintainability, testing.
+ * 1. Prepare 3-5 leadership stories
+ * 2. Practice STAR format
+ * 3. Quantify your results
+ * 4. Mock interview practice
+ * 5. Get feedback on delivery
  */
 
 /**
  * LEARNING:
- * - Leadership Questions is essential for modern test automation
- * - Proper implementation ensures reliability and maintainability
- * - Always consider edge cases and error scenarios
+ * - STAR keeps answers structured
+ * - Focus on YOUR actions
+ * - Quantify results
+ * - Show learning and growth
  *
  * ONE LINER:
- * "Master Leadership Questions to build robust automation solutions."
+ * "Leadership stories: Situation, Task, Action, Result."
  */
 
-export { LeadershipQuestionsHandler };
+export { STAR_METHOD, LEADERSHIP_QUESTIONS, LEADERSHIP_QUALITIES, ANSWER_TIPS };

@@ -1,65 +1,224 @@
 /**
- * Lab 1400: Ci Cd Testing
+ * Lab 1400: CI/CD Testing (Testing Concepts Interview)
  *
  * CONCEPT:
- * Ci Cd Testing - comprehensive implementation and hands-on practice.
- * This lab provides practical experience with real-world scenarios.
+ * Continuous Integration and Continuous Delivery require automated testing.
+ * Understanding how tests fit into CI/CD pipelines is crucial for interviews.
  *
  * BULLET POINTS:
- * - Understanding Ci Cd Testing fundamentals
- * - Implementation patterns and best practices
- * - Integration with existing systems
- * - Error handling and edge cases
- * - Performance considerations
+ * - CI/CD fundamentals
+ * - Test automation in pipelines
+ * - Test selection strategies
+ * - Best practices
  *
  * EXAMPLES:
- * Real-world applications and use cases for Ci Cd Testing.
+ * - Pipeline stages
+ * - Test strategies
  */
 
-// Core implementation
-class CiCdTestingHandler {
-  constructor() {
-    // Initialize handler
-  }
+// ============================================
+// 1. Interview Questions - CI/CD Testing
+// ============================================
 
-  async execute(): Promise<void> {
-    // Main execution logic
-    console.log('Executing Ci Cd Testing');
-  }
-
-  async validate(): Promise<boolean> {
-    // Validation logic
-    return true;
-  }
+interface InterviewQuestion {
+  question: string;
+  answer: string;
+  difficulty: 'easy' | 'medium' | 'hard';
 }
+
+const CICD_TESTING_QUESTIONS: InterviewQuestion[] = [
+  {
+    question: 'What is the difference between CI and CD?',
+    answer: `CI (Continuous Integration): Frequently merge code, run automated tests
+CD (Continuous Delivery): Automate release process, deploy anytime
+CD (Continuous Deployment): Auto-deploy every passing commit
+CI catches bugs early, CD ensures releasable code`,
+    difficulty: 'easy',
+  },
+  {
+    question: 'Which tests should run in a CI pipeline?',
+    answer: `Fast feedback loop:
+- Unit tests: Every commit (fast, reliable)
+- Integration tests: Every commit or PR
+- E2E tests: Critical paths only (slow)
+- Smoke tests: Post-deployment
+Balance speed vs coverage`,
+    difficulty: 'medium',
+  },
+  {
+    question: 'How do you handle flaky tests in CI?',
+    answer: `Strategies:
+1. Quarantine flaky tests
+2. Auto-retry with limit
+3. Track flakiness metrics
+4. Fix root cause (async issues, race conditions)
+5. Don't ignore - they indicate real problems`,
+    difficulty: 'medium',
+  },
+  {
+    question: 'What is a test gate or quality gate?',
+    answer: `A quality gate is a set of conditions that must pass:
+- Minimum code coverage
+- All tests passing
+- No critical vulnerabilities
+- Code review approved
+Blocks deployment if criteria not met`,
+    difficulty: 'medium',
+  },
+  {
+    question: 'How do you optimize test execution in CI?',
+    answer: `Optimization strategies:
+- Parallel execution
+- Test sharding
+- Selective testing (changed files only)
+- Caching dependencies
+- Running fast tests first
+- Skip unchanged test suites`,
+    difficulty: 'hard',
+  },
+];
+
+// ============================================
+// 2. CI/CD Pipeline Stages
+// ============================================
+
+interface PipelineStage {
+  name: string;
+  tests: string[];
+  timing: string;
+  failureAction: string;
+}
+
+const PIPELINE_STAGES: PipelineStage[] = [
+  {
+    name: 'Build',
+    tests: ['Lint', 'Type check', 'Unit tests'],
+    timing: '< 5 minutes',
+    failureAction: 'Block merge',
+  },
+  {
+    name: 'Test',
+    tests: ['Integration tests', 'Component tests'],
+    timing: '5-15 minutes',
+    failureAction: 'Block merge',
+  },
+  {
+    name: 'E2E',
+    tests: ['Critical path E2E', 'Smoke tests'],
+    timing: '15-30 minutes',
+    failureAction: 'Block deploy',
+  },
+  {
+    name: 'Deploy',
+    tests: ['Smoke tests', 'Health checks'],
+    timing: '< 5 minutes',
+    failureAction: 'Rollback',
+  },
+];
+
+// ============================================
+// 3. Test Strategy by Stage
+// ============================================
+
+const TEST_STRATEGY = {
+  preCommit: {
+    tests: ['Lint', 'Format check', 'Affected unit tests'],
+    goal: 'Fast local feedback',
+    time: '< 30 seconds',
+  },
+  pullRequest: {
+    tests: ['All unit tests', 'Integration tests', 'Coverage check'],
+    goal: 'Validate changes',
+    time: '< 10 minutes',
+  },
+  mainBranch: {
+    tests: ['Full test suite', 'E2E tests', 'Security scan'],
+    goal: 'Ensure quality',
+    time: '< 30 minutes',
+  },
+  deployment: {
+    tests: ['Smoke tests', 'Health checks', 'Monitoring'],
+    goal: 'Validate deployment',
+    time: '< 5 minutes',
+  },
+};
+
+// ============================================
+// 4. Best Practices
+// ============================================
+
+const CICD_BEST_PRACTICES = {
+  speed: [
+    'Run fastest tests first',
+    'Parallelize test execution',
+    'Cache dependencies',
+    'Use test sharding',
+  ],
+  reliability: [
+    'Quarantine flaky tests',
+    'Use consistent environments',
+    'Retry with exponential backoff',
+    'Track test metrics',
+  ],
+  coverage: [
+    'Enforce minimum coverage',
+    'Run critical E2E tests',
+    'Include security scans',
+    'Test infrastructure as code',
+  ],
+};
+
+// ============================================
+// 5. Example Usage
+// ============================================
+
+function reviewCiCdTesting(): void {
+  console.log('='.repeat(50));
+  console.log('🔄 CI/CD TESTING - INTERVIEW REVIEW');
+  console.log('='.repeat(50));
+
+  // Questions
+  console.log('\n1️⃣ Interview Questions:\n');
+  CICD_TESTING_QUESTIONS.slice(0, 3).forEach((q, i) => {
+    console.log(`   Q${i + 1} [${q.difficulty}]: ${q.question}`);
+    console.log(`   A: ${q.answer.split('\n')[0]}...\n`);
+  });
+
+  // Pipeline
+  console.log('2️⃣ Pipeline Stages:\n');
+  PIPELINE_STAGES.forEach(s => {
+    console.log(`   📌 ${s.name}: ${s.tests.join(', ')} (${s.timing})`);
+  });
+
+  // Best practices
+  console.log('\n3️⃣ Best Practices:\n');
+  console.log('   Speed:');
+  CICD_BEST_PRACTICES.speed.slice(0, 2).forEach(p => console.log(`     • ${p}`));
+  console.log('   Reliability:');
+  CICD_BEST_PRACTICES.reliability.slice(0, 2).forEach(p => console.log(`     • ${p}`));
+}
+
+// Run review
+reviewCiCdTesting();
 
 /**
  * EXERCISE:
- * 1. Implement the core functionality for Ci Cd Testing
- * 2. Add comprehensive error handling
- * 3. Write unit tests for all methods
- * 4. Optimize for performance
- * 5. Document the implementation
- */
-
-/**
- * CODING QUESTIONS & SOLUTIONS:
- * 
- * Q1: How would you implement Ci Cd Testing?
- * A1: See the implementation above with proper patterns.
- *
- * Q2: What are the key considerations?
- * A2: Error handling, performance, maintainability, testing.
+ * 1. Design a CI/CD pipeline
+ * 2. Choose tests for each stage
+ * 3. Handle flaky tests
+ * 4. Optimize pipeline speed
+ * 5. Define quality gates
  */
 
 /**
  * LEARNING:
- * - Ci Cd Testing is essential for modern test automation
- * - Proper implementation ensures reliability and maintainability
- * - Always consider edge cases and error scenarios
+ * - Fast feedback is crucial
+ * - Right tests at right stage
+ * - Flaky tests need fixing
+ * - Quality gates prevent bad deploys
  *
  * ONE LINER:
- * "Master Ci Cd Testing to build robust automation solutions."
+ * "CI/CD: Automate everything, test at every stage."
  */
 
-export { CiCdTestingHandler };
+export { CICD_TESTING_QUESTIONS, PIPELINE_STAGES, TEST_STRATEGY, CICD_BEST_PRACTICES };
