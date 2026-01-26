@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Lab 1124: Accessibility (a11y) Testing Fundamentals
  *
@@ -17,9 +18,10 @@
  * - Form labels and error messages
  * - Color contrast ratios
  * - Keyboard-only navigation
+ *
+ * PREREQUISITES:
+ * npm install @playwright/test @axe-core/playwright
  */
-
-// Note: Install axe-core: npm install @axe-core/playwright
 
 import { test, expect, Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
