@@ -607,6 +607,67 @@ Total: 1447 labs
 
 ---
 
+## ⏱️ 90-Hour Learning Path
+
+Complete the entire course in 90 hours with this structured plan:
+
+| Week | Hours | Focus | Sections |
+|------|-------|-------|----------|
+| 1 | 6h | JavaScript Basics | 01 (Ch 1-8) |
+| 2 | 6h | JavaScript Advanced | 01 (Ch 9-15) |
+| 3 | 6h | TypeScript | 02 |
+| 4 | 6h | Playwright Basics | 03 (Ch 1-5) |
+| 5 | 6h | Playwright Locators & Actions | 03 (Ch 6-10) |
+| 6 | 6h | Playwright Advanced | 04 (Ch 1-5) |
+| 7 | 6h | API & Visual Testing | 04 (Ch 6-10) |
+| 8 | 6h | Page Object Model | 05 |
+| 9 | 6h | BDD/Cucumber | 06 |
+| 10 | 6h | Docker | 07 |
+| 11 | 6h | Jenkins CI/CD | 08 |
+| 12 | 6h | GitHub Actions | 09 |
+| 13 | 6h | AI Testing | 10 |
+| 14 | 6h | AI Projects | 11 |
+| 15 | 6h | Modern Patterns + Interview | 12, 15 |
+
+**Daily Schedule (1 hour/day):**
+- 15 min: Review chapter notes
+- 30 min: Complete 2-3 labs
+- 15 min: Take quiz, review cheatsheet
+
+---
+
+## 📝 Quizzes & Cheat Sheets
+
+### Self-Assessment Quizzes
+Test your knowledge after each section:
+
+| Quiz | Section | Questions | Time |
+|------|---------|-----------|------|
+| `quizzes/quiz_01_javascript.md` | JavaScript | 20 | 20 min |
+| `quizzes/quiz_02_typescript.md` | TypeScript | 20 | 20 min |
+| `quizzes/quiz_03_playwright_fundamentals.md` | Playwright Basics | 20 | 20 min |
+| `quizzes/quiz_04_playwright_advanced.md` | Playwright Advanced | 20 | 20 min |
+| `quizzes/quiz_05_page_object_model.md` | POM | 15 | 15 min |
+| `quizzes/quiz_06_cucumber_bdd.md` | BDD | 15 | 15 min |
+| `quizzes/quiz_07_docker.md` | Docker | 15 | 15 min |
+| `quizzes/quiz_08_jenkins.md` | Jenkins | 15 | 15 min |
+| `quizzes/quiz_09_github_actions.md` | GitHub Actions | 15 | 15 min |
+| `quizzes/quiz_10_ai_testing.md` | AI Testing | 20 | 20 min |
+
+### Quick Reference Cheat Sheets
+Keep these handy while coding:
+
+| Cheat Sheet | Topics |
+|-------------|--------|
+| `cheatsheets/cheatsheet_01_javascript.md` | Variables, Arrays, Objects, Async |
+| `cheatsheets/cheatsheet_02_typescript.md` | Types, Interfaces, Generics |
+| `cheatsheets/cheatsheet_03_playwright.md` | Locators, Actions, Assertions |
+| `cheatsheets/cheatsheet_07_docker.md` | Commands, Dockerfile, Compose |
+| `cheatsheets/cheatsheet_09_github_actions.md` | Workflows, Matrix, Artifacts |
+| `cheatsheets/cheatsheet_10_ai_testing.md` | Prompts, APIs, Tools |
+
+---
+
 ## 🤝 Community & Support
 
 ### Getting Help
@@ -622,6 +683,14 @@ Total: 1447 labs
 ---
 
 ## 📅 Release Notes
+
+### Version 2.1 (January 2026)
+- Added 15 self-assessment quizzes
+- Added 6 quick reference cheat sheets
+- Added 90-hour learning path
+- Enhanced AI Agents labs with real code
+- Enhanced Contract Testing labs with Pact examples
+- Added QUICK_START.md guide
 
 ### Version 2.0 (2026)
 - Added AI Testing section (90 labs)

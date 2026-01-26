@@ -83,6 +83,25 @@ Each chapter includes a `chapter_XX_notes.md` file with:
 - ✅ **Best Practices** - Do's and Don'ts
 - 📝 **Quick Reference** - Essential snippets
 
+## 📝 Quizzes & Cheat Sheets
+
+### Self-Assessment Quizzes (`/quizzes/`)
+Test your knowledge after each section:
+- `quiz_01_javascript.md` - 20 questions
+- `quiz_02_typescript.md` - 20 questions
+- `quiz_03_playwright_fundamentals.md` - 20 questions
+- `quiz_10_ai_testing.md` - 20 questions
+- ... and 11 more quizzes
+
+### Quick Reference Cheat Sheets (`/cheatsheets/`)
+Keep these handy while coding:
+- `cheatsheet_01_javascript.md` - Variables, Arrays, Objects, Async
+- `cheatsheet_02_typescript.md` - Types, Interfaces, Generics
+- `cheatsheet_03_playwright.md` - Locators, Actions, Assertions
+- `cheatsheet_07_docker.md` - Commands, Dockerfile, Compose
+- `cheatsheet_09_github_actions.md` - Workflows, Matrix, Artifacts
+- `cheatsheet_10_ai_testing.md` - Prompts, APIs, Tools
+
 ## 🚀 Getting Started
 
 ### Prerequisites
