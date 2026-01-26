@@ -1,4 +1,4 @@
-# 🎓 Test Automation Engineering Curriculum 2026
+# 🎓 Playwright JS/TS + AI - TheTestingAcademy Curriculum
 
 > **The Most Comprehensive Playwright + AI Course for QA/SDET**
 >
