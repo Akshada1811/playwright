@@ -1,65 +1,205 @@
 /**
- * Lab 1368: Visual Testing Review
+ * Lab 1368: Playwright Visual Testing Review - Interview Prep
  *
  * CONCEPT:
- * Visual Testing Review - comprehensive implementation and hands-on practice.
- * This lab provides practical experience with real-world scenarios.
+ * Visual testing compares screenshots to detect UI regressions.
+ * Playwright's built-in visual comparison is powerful for catching
+ * unintended visual changes.
  *
  * BULLET POINTS:
- * - Understanding Visual Testing Review fundamentals
- * - Implementation patterns and best practices
- * - Integration with existing systems
- * - Error handling and edge cases
- * - Performance considerations
+ * - Screenshot comparison
+ * - Snapshot management
+ * - Handling dynamic content
+ * - Cross-browser visual testing
+ * - CI/CD integration
  *
  * EXAMPLES:
- * Real-world applications and use cases for Visual Testing Review.
+ * - Full page screenshots
+ * - Element screenshots
+ * - Masking dynamic areas
  */
 
-// Core implementation
-class VisualTestingReviewHandler {
-  constructor() {
-    // Initialize handler
-  }
+// ============================================
+// 1. Visual Testing Methods
+// ============================================
 
-  async execute(): Promise<void> {
-    // Main execution logic
-    console.log('Executing Visual Testing Review');
-  }
-
-  async validate(): Promise<boolean> {
-    // Validation logic
-    return true;
-  }
+interface VisualMethod {
+  method: string;
+  syntax: string;
+  description: string;
 }
+
+const VISUAL_METHODS: VisualMethod[] = [
+  { method: 'toHaveScreenshot', syntax: "await expect(page).toHaveScreenshot()", description: 'Full page comparison' },
+  { method: 'toHaveScreenshot (named)', syntax: "await expect(page).toHaveScreenshot('home.png')", description: 'Named snapshot' },
+  { method: 'Element screenshot', syntax: "await expect(locator).toHaveScreenshot()", description: 'Element comparison' },
+  { method: 'With options', syntax: "await expect(page).toHaveScreenshot({ maxDiffPixels: 100 })", description: 'Tolerance settings' },
+];
+
+// ============================================
+// 2. Visual Test Examples
+// ============================================
+
+const VISUAL_TEST_EXAMPLES = {
+  basicScreenshot: `
+test('homepage visual', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveScreenshot();
+});`,
+
+  elementScreenshot: `
+test('header visual', async ({ page }) => {
+  await page.goto('/');
+  const header = page.locator('header');
+  await expect(header).toHaveScreenshot('header.png');
+});`,
+
+  withMasking: `
+test('page with dynamic content', async ({ page }) => {
+  await page.goto('/dashboard');
+  await expect(page).toHaveScreenshot({
+    mask: [page.locator('.timestamp'), page.locator('.avatar')],
+  });
+});`,
+
+  withThreshold: `
+test('allow minor differences', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveScreenshot({
+    maxDiffPixels: 100,        // Allow 100 different pixels
+    maxDiffPixelRatio: 0.01,   // Or 1% difference
+    threshold: 0.2,            // Per-pixel threshold
+  });
+});`,
+};
+
+// ============================================
+// 3. Interview Questions & Answers
+// ============================================
+
+interface InterviewQA {
+  question: string;
+  answer: string;
+}
+
+const VISUAL_INTERVIEW_QA: InterviewQA[] = [
+  {
+    question: 'How do you handle dynamic content in visual tests?',
+    answer: 'Use mask option to hide dynamic elements, or use CSS to hide them. Can also freeze animations and wait for content to stabilize.',
+  },
+  {
+    question: 'How do you update baseline screenshots?',
+    answer: 'Run with --update-snapshots flag. Review changes carefully before committing. Use version control for baselines.',
+  },
+  {
+    question: 'How do you handle cross-browser visual differences?',
+    answer: 'Playwright stores separate baselines per browser/platform. Use project-specific snapshot directories. Accept minor rendering differences.',
+  },
+  {
+    question: 'When should you use visual testing vs functional testing?',
+    answer: 'Visual for layout, styling, design consistency. Functional for behavior, data, interactions. Visual catches CSS regressions functional tests miss.',
+  },
+];
+
+// ============================================
+// 4. Visual Testing Best Practices
+// ============================================
+
+const VISUAL_BEST_PRACTICES = [
+  '✅ Mask dynamic content (timestamps, avatars)',
+  '✅ Use consistent viewport sizes',
+  '✅ Wait for animations to complete',
+  '✅ Store baselines in version control',
+  '✅ Review baseline updates carefully',
+  '❌ Avoid testing third-party content',
+  '❌ Avoid too strict thresholds',
+  '❌ Avoid visual tests for dynamic pages',
+];
+
+// ============================================
+// 5. Configuration Options
+// ============================================
+
+const VISUAL_CONFIG = `
+// playwright.config.ts
+export default defineConfig({
+  expect: {
+    toHaveScreenshot: {
+      maxDiffPixels: 100,
+      maxDiffPixelRatio: 0.01,
+      animations: 'disabled',
+    },
+  },
+  use: {
+    viewport: { width: 1280, height: 720 },
+  },
+});`;
+
+// ============================================
+// 6. Practice Scenarios
+// ============================================
+
+function demonstrateVisualTesting(): void {
+  console.log('='.repeat(50));
+  console.log('📸 PLAYWRIGHT VISUAL TESTING REVIEW');
+  console.log('='.repeat(50));
+
+  // Visual methods
+  console.log('\n1️⃣ Visual Testing Methods:\n');
+  VISUAL_METHODS.forEach(method => {
+    console.log(`   📌 ${method.method}: ${method.description}`);
+    console.log(`      ${method.syntax}`);
+  });
+
+  // Interview Q&A
+  console.log('\n2️⃣ Interview Questions:\n');
+  VISUAL_INTERVIEW_QA.slice(0, 2).forEach((qa, i) => {
+    console.log(`   Q${i + 1}: ${qa.question}`);
+    console.log(`   A: ${qa.answer.substring(0, 80)}...`);
+    console.log();
+  });
+
+  // Best practices
+  console.log('3️⃣ Best Practices:\n');
+  VISUAL_BEST_PRACTICES.slice(0, 4).forEach(practice => {
+    console.log(`   ${practice}`);
+  });
+}
+
+// Run demonstration
+demonstrateVisualTesting();
 
 /**
  * EXERCISE:
- * 1. Implement the core functionality for Visual Testing Review
- * 2. Add comprehensive error handling
- * 3. Write unit tests for all methods
- * 4. Optimize for performance
- * 5. Document the implementation
+ * 1. Create visual tests for key pages
+ * 2. Handle dynamic content
+ * 3. Set up cross-browser baselines
+ * 4. Configure thresholds
+ * 5. Integrate with CI/CD
  */
 
 /**
  * CODING QUESTIONS & SOLUTIONS:
- * 
- * Q1: How would you implement Visual Testing Review?
- * A1: See the implementation above with proper patterns.
  *
- * Q2: What are the key considerations?
- * A2: Error handling, performance, maintainability, testing.
+ * Q1: How do you disable animations for visual tests?
+ * A1: await page.goto('/', { waitUntil: 'networkidle' });
+ *     Or in config: animations: 'disabled'
+ *
+ * Q2: How do you compare only a specific region?
+ * A2: await expect(page).toHaveScreenshot({
+ *       clip: { x: 0, y: 0, width: 500, height: 300 }
+ *     });
  */
 
 /**
  * LEARNING:
- * - Visual Testing Review is essential for modern test automation
- * - Proper implementation ensures reliability and maintainability
- * - Always consider edge cases and error scenarios
+ * - Visual tests catch CSS regressions
+ * - Mask dynamic content
+ * - Use appropriate thresholds
+ * - Store baselines in version control
  *
  * ONE LINER:
- * "Master Visual Testing Review to build robust automation solutions."
+ * "Visual tests: A picture catches a thousand bugs."
  */
 
-export { VisualTestingReviewHandler };
+export { VISUAL_METHODS, VISUAL_INTERVIEW_QA, VISUAL_BEST_PRACTICES };

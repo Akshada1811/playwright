@@ -1,65 +1,234 @@
 /**
- * Lab 1398: Mocking Stubbing
+ * Lab 1398: Mocking & Stubbing (Testing Concepts Interview)
  *
  * CONCEPT:
- * Mocking Stubbing - comprehensive implementation and hands-on practice.
- * This lab provides practical experience with real-world scenarios.
+ * Mocks, stubs, and fakes isolate code under test. Understanding these
+ * test doubles and when to use them is essential for interviews.
  *
  * BULLET POINTS:
- * - Understanding Mocking Stubbing fundamentals
- * - Implementation patterns and best practices
- * - Integration with existing systems
- * - Error handling and edge cases
- * - Performance considerations
+ * - Mock vs Stub vs Fake vs Spy
+ * - When to use each
+ * - Common patterns
+ * - Pitfalls to avoid
  *
  * EXAMPLES:
- * Real-world applications and use cases for Mocking Stubbing.
+ * - Test double types
+ * - Real-world usage
  */
 
-// Core implementation
-class MockingStubbingHandler {
-  constructor() {
-    // Initialize handler
-  }
+// ============================================
+// 1. Interview Questions - Mocking
+// ============================================
 
-  async execute(): Promise<void> {
-    // Main execution logic
-    console.log('Executing Mocking Stubbing');
-  }
-
-  async validate(): Promise<boolean> {
-    // Validation logic
-    return true;
-  }
+interface InterviewQuestion {
+  question: string;
+  answer: string;
+  difficulty: 'easy' | 'medium' | 'hard';
 }
+
+const MOCKING_QUESTIONS: InterviewQuestion[] = [
+  {
+    question: 'What is the difference between mock and stub?',
+    answer: `Stub: Provides canned answers, no verification
+Mock: Includes expectations and verification
+Stub = state verification, Mock = behavior verification`,
+    difficulty: 'easy',
+  },
+  {
+    question: 'What are the different types of test doubles?',
+    answer: `Dummy: Passed but never used
+Stub: Returns canned answers
+Spy: Records calls for later verification
+Mock: Pre-programmed with expectations
+Fake: Working implementation (e.g., in-memory DB)`,
+    difficulty: 'medium',
+  },
+  {
+    question: 'When should you use mocking?',
+    answer: `Use mocking when:
+- Testing external dependencies (APIs, DBs)
+- Isolating unit under test
+- Simulating error conditions
+- Speeding up tests
+Avoid over-mocking - test real integrations too.`,
+    difficulty: 'medium',
+  },
+  {
+    question: 'What are the risks of over-mocking?',
+    answer: `Over-mocking problems:
+- Tests pass but code is broken
+- Mocks don't match real behavior
+- Tests become implementation-dependent
+- Integration bugs slip through
+Balance: Mock at boundaries, not everywhere.`,
+    difficulty: 'hard',
+  },
+  {
+    question: 'How do you mock async operations?',
+    answer: `Common approaches:
+- Return resolved/rejected Promises
+- Use fake timers for timeouts
+- Mock fetch/HTTP libraries
+- Use MSW for network mocking`,
+    difficulty: 'medium',
+  },
+];
+
+// ============================================
+// 2. Test Double Types
+// ============================================
+
+interface TestDouble {
+  name: string;
+  purpose: string;
+  example: string;
+  useWhen: string;
+}
+
+const TEST_DOUBLES: TestDouble[] = [
+  {
+    name: 'Dummy',
+    purpose: 'Fill parameter requirements',
+    example: 'new Service(null, dummyLogger)',
+    useWhen: 'Parameter required but not used in test',
+  },
+  {
+    name: 'Stub',
+    purpose: 'Provide canned responses',
+    example: 'userService.getUser = () => ({ id: 1, name: "Test" })',
+    useWhen: 'Need predictable return values',
+  },
+  {
+    name: 'Spy',
+    purpose: 'Record calls for verification',
+    example: 'const spy = jest.spyOn(service, "save")',
+    useWhen: 'Need to verify calls without replacing',
+  },
+  {
+    name: 'Mock',
+    purpose: 'Expectations and verification',
+    example: 'const mock = jest.fn().mockReturnValue(42)',
+    useWhen: 'Need to verify behavior and calls',
+  },
+  {
+    name: 'Fake',
+    purpose: 'Working but simplified implementation',
+    example: 'class FakeUserRepository implements UserRepository',
+    useWhen: 'Need functional but lightweight alternative',
+  },
+];
+
+// ============================================
+// 3. Mocking Examples
+// ============================================
+
+const MOCKING_EXAMPLES = {
+  jest: `
+// Jest mock function
+const mockFn = jest.fn().mockReturnValue(42);
+
+// Mock module
+jest.mock('./api', () => ({
+  fetchUser: jest.fn().mockResolvedValue({ id: 1 })
+}));
+
+// Spy on method
+const spy = jest.spyOn(object, 'method');`,
+
+  playwright: `
+// Mock network request
+await page.route('**/api/users', route => {
+  route.fulfill({
+    status: 200,
+    body: JSON.stringify([{ id: 1, name: 'Test' }])
+  });
+});`,
+
+  sinon: `
+// Sinon stub
+const stub = sinon.stub(api, 'fetch').resolves({ data: 'test' });
+
+// Sinon mock with expectations
+const mock = sinon.mock(api);
+mock.expects('save').once().withArgs('test');`,
+};
+
+// ============================================
+// 4. Best Practices
+// ============================================
+
+const MOCKING_BEST_PRACTICES = {
+  do: [
+    'Mock at system boundaries (APIs, DBs)',
+    'Keep mocks simple and focused',
+    'Verify important interactions',
+    'Reset mocks between tests',
+    'Use realistic test data',
+  ],
+  dont: [
+    'Mock everything - test real code',
+    'Create complex mock hierarchies',
+    'Couple tests to implementation',
+    'Share mocks across unrelated tests',
+    'Mock what you don\'t own (use wrappers)',
+  ],
+  guidelines: [
+    'Mock network calls in unit tests',
+    'Use fakes for databases in tests',
+    'Stub time-dependent code',
+    'Spy when you need partial mocking',
+  ],
+};
+
+// ============================================
+// 5. Example Usage
+// ============================================
+
+function reviewMocking(): void {
+  console.log('='.repeat(50));
+  console.log('🎭 MOCKING & STUBBING - INTERVIEW REVIEW');
+  console.log('='.repeat(50));
+
+  // Questions
+  console.log('\n1️⃣ Interview Questions:\n');
+  MOCKING_QUESTIONS.slice(0, 3).forEach((q, i) => {
+    console.log(`   Q${i + 1} [${q.difficulty}]: ${q.question}`);
+    console.log(`   A: ${q.answer.split('\n')[0]}...\n`);
+  });
+
+  // Test doubles
+  console.log('2️⃣ Test Double Types:\n');
+  TEST_DOUBLES.forEach(td => {
+    console.log(`   📌 ${td.name}: ${td.purpose}`);
+  });
+
+  // Best practices
+  console.log('\n3️⃣ Best Practices:\n');
+  console.log('   DO:');
+  MOCKING_BEST_PRACTICES.do.slice(0, 3).forEach(p => console.log(`     ✅ ${p}`));
+}
+
+// Run review
+reviewMocking();
 
 /**
  * EXERCISE:
- * 1. Implement the core functionality for Mocking Stubbing
- * 2. Add comprehensive error handling
- * 3. Write unit tests for all methods
- * 4. Optimize for performance
- * 5. Document the implementation
- */
-
-/**
- * CODING QUESTIONS & SOLUTIONS:
- * 
- * Q1: How would you implement Mocking Stubbing?
- * A1: See the implementation above with proper patterns.
- *
- * Q2: What are the key considerations?
- * A2: Error handling, performance, maintainability, testing.
+ * 1. Explain test double types
+ * 2. Know when to use each
+ * 3. Practice with Jest mocks
+ * 4. Understand over-mocking risks
+ * 5. Mock async operations
  */
 
 /**
  * LEARNING:
- * - Mocking Stubbing is essential for modern test automation
- * - Proper implementation ensures reliability and maintainability
- * - Always consider edge cases and error scenarios
+ * - Mock at boundaries, not everywhere
+ * - Stub for state, mock for behavior
+ * - Avoid over-mocking
+ * - Use realistic test data
  *
  * ONE LINER:
- * "Master Mocking Stubbing to build robust automation solutions."
+ * "Mock dependencies, not the code under test."
  */
 
-export { MockingStubbingHandler };
+export { MOCKING_QUESTIONS, TEST_DOUBLES, MOCKING_EXAMPLES, MOCKING_BEST_PRACTICES };

@@ -1,65 +1,203 @@
 /**
- * Lab 1366: Complete Fundamentals
+ * Lab 1366: Complete Playwright Fundamentals - Interview Prep
  *
  * CONCEPT:
- * Complete Fundamentals - comprehensive implementation and hands-on practice.
- * This lab provides practical experience with real-world scenarios.
+ * This lab consolidates all Playwright fundamentals into a
+ * comprehensive review for interview preparation, covering
+ * locators, actions, assertions, fixtures, hooks, and debugging.
  *
  * BULLET POINTS:
- * - Understanding Complete Fundamentals fundamentals
- * - Implementation patterns and best practices
- * - Integration with existing systems
- * - Error handling and edge cases
- * - Performance considerations
+ * - Quick reference for all fundamentals
+ * - Common interview questions
+ * - Code examples
+ * - Best practices summary
+ * - Practice exercises
  *
  * EXAMPLES:
- * Real-world applications and use cases for Complete Fundamentals.
+ * - Complete test example
+ * - Interview scenario walkthrough
+ * - Troubleshooting guide
  */
 
-// Core implementation
-class CompleteFundamentalsHandler {
-  constructor() {
-    // Initialize handler
-  }
+// ============================================
+// 1. Fundamentals Quick Reference
+// ============================================
 
-  async execute(): Promise<void> {
-    // Main execution logic
-    console.log('Executing Complete Fundamentals');
-  }
-
-  async validate(): Promise<boolean> {
-    // Validation logic
-    return true;
-  }
+interface FundamentalTopic {
+  topic: string;
+  keyPoints: string[];
+  interviewTip: string;
 }
+
+const FUNDAMENTALS_REFERENCE: FundamentalTopic[] = [
+  {
+    topic: 'Locators',
+    keyPoints: ['getByRole preferred', 'Auto-waiting built-in', 'Chain for precision'],
+    interviewTip: 'Explain why role-based locators are more resilient',
+  },
+  {
+    topic: 'Actions',
+    keyPoints: ['fill() over type()', 'Auto-wait for actionability', 'Use specific actions'],
+    interviewTip: 'Know the difference between fill() and type()',
+  },
+  {
+    topic: 'Assertions',
+    keyPoints: ['Web-first auto-retry', 'toHaveCount(0) for non-existence', 'Soft assertions'],
+    interviewTip: 'Explain auto-retry vs immediate assertions',
+  },
+  {
+    topic: 'Fixtures',
+    keyPoints: ['Test vs worker scope', 'Dependencies auto-resolved', 'Prefer over hooks'],
+    interviewTip: 'Describe when to use each scope',
+  },
+  {
+    topic: 'Hooks',
+    keyPoints: ['beforeAll once, beforeEach per test', 'afterEach for cleanup', 'Execution order'],
+    interviewTip: 'Know the hook execution order',
+  },
+  {
+    topic: 'Debugging',
+    keyPoints: ['--debug for Inspector', 'Trace for CI failures', 'UI mode for development'],
+    interviewTip: 'Describe your debugging workflow',
+  },
+];
+
+// ============================================
+// 2. Top Interview Questions
+// ============================================
+
+interface TopQuestion {
+  question: string;
+  shortAnswer: string;
+  category: string;
+}
+
+const TOP_INTERVIEW_QUESTIONS: TopQuestion[] = [
+  { category: 'Locators', question: 'What locator strategy do you prefer?', shortAnswer: 'getByRole for accessibility, getByTestId for stability' },
+  { category: 'Actions', question: 'fill() vs type() difference?', shortAnswer: 'fill() clears first and is instant; type() simulates keystrokes' },
+  { category: 'Assertions', question: 'How to assert element does not exist?', shortAnswer: 'toHaveCount(0) - more reliable than not.toBeVisible()' },
+  { category: 'Fixtures', question: 'When to use worker scope?', shortAnswer: 'Expensive setup shared across tests (DB, server)' },
+  { category: 'Config', question: 'How to run cross-browser tests?', shortAnswer: 'Define projects array with different browsers' },
+  { category: 'Debugging', question: 'How to debug CI failures?', shortAnswer: 'Enable trace, download artifact, use Trace Viewer' },
+];
+
+// ============================================
+// 3. Complete Test Example
+// ============================================
+
+const COMPLETE_TEST_EXAMPLE = `
+import { test, expect } from '@playwright/test';
+
+test.describe('Login Feature', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/login');
+  });
+
+  test('successful login', async ({ page }) => {
+    // Actions
+    await page.getByLabel('Email').fill('user@test.com');
+    await page.getByLabel('Password').fill('password123');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+
+    // Assertions
+    await expect(page).toHaveURL('/dashboard');
+    await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
+  });
+
+  test('invalid credentials', async ({ page }) => {
+    await page.getByLabel('Email').fill('wrong@test.com');
+    await page.getByLabel('Password').fill('wrongpass');
+    await page.getByRole('button', { name: 'Sign In' }).click();
+
+    await expect(page.getByText('Invalid credentials')).toBeVisible();
+    await expect(page).toHaveURL('/login');
+  });
+});`;
+
+// ============================================
+// 4. Interview Checklist
+// ============================================
+
+const INTERVIEW_CHECKLIST = [
+  '[ ] Explain Playwright architecture (browser, context, page)',
+  '[ ] Describe locator strategies and preferences',
+  '[ ] Explain auto-waiting mechanism',
+  '[ ] Discuss test isolation with fixtures',
+  '[ ] Describe debugging workflow',
+  '[ ] Explain parallel execution',
+  '[ ] Discuss CI/CD integration',
+  '[ ] Share experience with flaky tests',
+];
+
+// ============================================
+// 5. Practice Scenarios
+// ============================================
+
+function demonstrateCompleteFundamentals(): void {
+  console.log('='.repeat(50));
+  console.log('📚 COMPLETE PLAYWRIGHT FUNDAMENTALS');
+  console.log('='.repeat(50));
+
+  // Quick reference
+  console.log('\n1️⃣ Fundamentals Quick Reference:\n');
+  FUNDAMENTALS_REFERENCE.slice(0, 4).forEach(topic => {
+    console.log(`   📌 ${topic.topic}`);
+    console.log(`      Key: ${topic.keyPoints.join(', ')}`);
+    console.log(`      Tip: ${topic.interviewTip}`);
+  });
+
+  // Top questions
+  console.log('\n2️⃣ Top Interview Questions:\n');
+  TOP_INTERVIEW_QUESTIONS.slice(0, 4).forEach(q => {
+    console.log(`   Q: ${q.question}`);
+    console.log(`   A: ${q.shortAnswer}`);
+    console.log();
+  });
+
+  // Checklist
+  console.log('3️⃣ Interview Checklist:\n');
+  INTERVIEW_CHECKLIST.slice(0, 4).forEach(item => {
+    console.log(`   ${item}`);
+  });
+}
+
+// Run demonstration
+demonstrateCompleteFundamentals();
 
 /**
  * EXERCISE:
- * 1. Implement the core functionality for Complete Fundamentals
- * 2. Add comprehensive error handling
- * 3. Write unit tests for all methods
- * 4. Optimize for performance
- * 5. Document the implementation
+ * 1. Write a complete test for a feature
+ * 2. Answer all interview questions
+ * 3. Debug a failing test
+ * 4. Set up cross-browser testing
+ * 5. Create custom fixtures
  */
 
 /**
  * CODING QUESTIONS & SOLUTIONS:
- * 
- * Q1: How would you implement Complete Fundamentals?
- * A1: See the implementation above with proper patterns.
  *
- * Q2: What are the key considerations?
- * A2: Error handling, performance, maintainability, testing.
+ * Q1: Write a test for a search feature.
+ * A1: test('search', async ({ page }) => {
+ *       await page.goto('/');
+ *       await page.getByRole('searchbox').fill('playwright');
+ *       await page.getByRole('button', { name: 'Search' }).click();
+ *       await expect(page.getByRole('list')).toContainText('Playwright');
+ *     });
+ *
+ * Q2: How do you handle authentication in tests?
+ * A2: Use storageState to save/restore auth state, or create
+ *     an authenticated fixture that logs in once per worker.
  */
 
 /**
  * LEARNING:
- * - Complete Fundamentals is essential for modern test automation
- * - Proper implementation ensures reliability and maintainability
- * - Always consider edge cases and error scenarios
+ * - Master locators, actions, assertions
+ * - Understand fixtures and hooks
+ * - Know debugging tools
+ * - Practice explaining concepts
  *
  * ONE LINER:
- * "Master Complete Fundamentals to build robust automation solutions."
+ * "Fundamentals mastered, interviews conquered."
  */
 
-export { CompleteFundamentalsHandler };
+export { FUNDAMENTALS_REFERENCE, TOP_INTERVIEW_QUESTIONS, INTERVIEW_CHECKLIST };
