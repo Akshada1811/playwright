@@ -1,6 +1,10 @@
-# Test Automation Engineering Curriculum
+# 🎓 Test Automation Engineering Curriculum 2026
 
-A comprehensive hands-on curriculum for learning Test Automation Engineering with JavaScript, TypeScript, Playwright, DevOps tools, and AI-powered testing.
+> **The Most Comprehensive Playwright + AI Course for QA/SDET**
+>
+> **1447 Labs | 157 Chapters | 15 Sections | 157 Chapter Notes**
+
+A comprehensive hands-on curriculum for learning Test Automation Engineering with JavaScript, TypeScript, Playwright, DevOps tools, AI-powered testing, and cutting-edge AI Agents.
 
 ## 📚 Course Structure
 
@@ -15,34 +19,47 @@ A comprehensive hands-on curriculum for learning Test Automation Engineering wit
 | 07 | Docker | 10 | 90 | 10 | Containerization for testing |
 | 08 | Jenkins | 10 | 90 | 10 | CI/CD pipelines |
 | 09 | GitHub Actions | 10 | 90 | 10 | GitHub-based CI/CD |
-| 10 | **AI Testing** | 10 | 90 | 10 | AI-powered test automation |
-| **Total** | | **107** | **997** | **107** | |
+| 10 | AI Testing | 10 | 90 | 10 | AI-powered test automation |
+| 11 | **AI Projects** | 10 | 90 | 10 | Real-world AI testing projects |
+| 12 | **Modern Patterns** | 10 | 90 | 10 | Contract, GraphQL, WebSocket, PWA |
+| 13 | **Cloud & Infrastructure** | 10 | 90 | 10 | AWS, Azure, Kubernetes, Terraform |
+| 14 | **AI Agents** | 10 | 90 | 10 | LangChain, CrewAI, RAG, MCP |
+| 15 | **Interview & Career** | 10 | 90 | 10 | Interview prep & portfolio |
+| **Total** | | **157** | **1447** | **157** | |
 
 ## 🗂️ Folder Structure
 
 ```
-├── 01_JavaScript/
-│   ├── chapter_01_variables_datatypes/
-│   │   ├── lab001_declaring_variables.js
-│   │   ├── lab002_...
-│   │   └── chapter_01_notes.md
-│   └── ... (15 chapters)
-├── 02_TypeScript/
-│   ├── chapter_01_introduction_setup/
-│   │   ├── lab151_typescript_intro.ts
-│   │   └── chapter_01_notes.md
+├── 01_JavaScript/           # Labs 001-150
+├── 02_TypeScript/           # Labs 151-250
+├── 03_Playwright_Fundamentals/  # Labs 251-350
+├── 04_Playwright_Advanced/  # Labs 351-446
+├── 05_Page_Object_Model/    # Labs 447-546
+├── 06_Cucumber_BDD_Playwright/  # Labs 547-637
+├── 07_Docker/               # Labs 638-727
+├── 08_Jenkins/              # Labs 728-817
+├── 09_GitHub_Actions/       # Labs 818-907
+├── 10_AI_Testing/           # Labs 908-997
+├── 11_AI_Projects/          # Labs 998-1087 (NEW)
+│   ├── chapter_01_ai_test_generator_cli/
+│   ├── chapter_02_self_healing_framework/
+│   ├── chapter_03_ai_test_reporter/
 │   └── ... (10 chapters)
-├── 03_Playwright_Fundamentals/
-├── 04_Playwright_Advanced/
-├── 05_Page_Object_Model/
-├── 06_Cucumber_BDD_Playwright/
-├── 07_Docker/
-├── 08_Jenkins/
-├── 09_GitHub_Actions/
-└── 10_AI_Testing/
-    ├── chapter_01_ai_fundamentals/
-    ├── chapter_02_github_copilot/
-    ├── chapter_03_ai_test_generation/
+├── 12_Modern_Patterns/      # Labs 1088-1177 (NEW)
+│   ├── chapter_01_contract_testing/
+│   ├── chapter_02_graphql_testing/
+│   └── ... (10 chapters)
+├── 13_Cloud_Infrastructure/ # Labs 1178-1267 (NEW)
+│   ├── chapter_01_aws_testing/
+│   ├── chapter_02_azure_devops/
+│   └── ... (10 chapters)
+├── 14_AI_Agents/            # Labs 1268-1357 (NEW)
+│   ├── chapter_01_ai_agents_intro/
+│   ├── chapter_02_langchain_testing/
+│   └── ... (10 chapters)
+└── 15_Interview_Career/     # Labs 1358-1447 (NEW)
+    ├── chapter_01_playwright_fundamentals_review/
+    ├── chapter_02_advanced_playwright_review/
     └── ... (10 chapters)
 ```
 
@@ -135,7 +152,8 @@ npx ts-node 02_TypeScript/chapter_01_introduction_setup/lab151_typescript_intro.
 - Jenkins CI/CD
 - GitHub Actions
 
-### 10. AI Testing (Labs 907-996)
+### 10. AI Testing (Labs 908-997)
+
 - AI Fundamentals for QA (LLMs, Prompt Engineering)
 - GitHub Copilot for Testing
 - AI-Powered Test Generation
@@ -147,6 +165,71 @@ npx ts-node 02_TypeScript/chapter_01_introduction_setup/lab151_typescript_intro.
 - LLM Integration (OpenAI, Anthropic, Ollama)
 - AI Testing Best Practices
 
+### 11. AI Projects (Labs 998-1087) 🆕
+
+- AI Test Generator CLI
+- Self-Healing Framework
+- AI Test Reporter
+- Conversational Test Bot
+- Visual Regression AI
+- Test Data Factory
+- Smart Test Selector
+- AI Code Review Bot
+- E2E Test Copilot
+- AI Testing Platform
+
+### 12. Modern Testing Patterns (Labs 1088-1177) 🆕
+
+- Contract Testing (Pact)
+- GraphQL Testing
+- WebSocket Testing
+- PWA Testing
+- Accessibility Testing
+- Performance Testing
+- Security Testing
+- Mutation Testing
+- Chaos Testing
+- Web3/Blockchain Testing
+
+### 13. Cloud & Infrastructure (Labs 1178-1267) 🆕
+
+- AWS Testing
+- Azure DevOps
+- Kubernetes Testing
+- Terraform Infrastructure
+- Cloud Test Grids (BrowserStack, Sauce Labs)
+- Monitoring & Observability
+- Database Testing
+- Message Queue Testing
+- Microservices Testing
+- Serverless Testing
+
+### 14. AI Agents for Testing (Labs 1268-1357) 🆕
+
+- AI Agents Introduction
+- LangChain for Testing
+- AutoGPT Testing
+- CrewAI Testing
+- RAG (Retrieval Augmented Generation)
+- MCP Protocol
+- Test Planning Agents
+- Test Execution Agents
+- Test Maintenance Agents
+- Multi-Agent Systems
+
+### 15. Interview Prep & Career (Labs 1358-1447) 🆕
+
+- Playwright Fundamentals Review
+- Advanced Playwright Review
+- JavaScript Interview Questions
+- TypeScript Interview Questions
+- Testing Concepts Interview
+- System Design Interview
+- Behavioral Interview
+- Portfolio Projects
+- Resume & LinkedIn
+- Mock Interviews
+
 ## 🤖 AI Tools Covered
 
 | Category | Tools |
@@ -156,15 +239,33 @@ npx ts-node 02_TypeScript/chapter_01_introduction_setup/lab151_typescript_intro.
 | Visual AI | Applitools Eyes, Percy, Chromatic |
 | Self-Healing | Healenium, testRigor, mabl |
 | LLM APIs | OpenAI API, Anthropic API, Ollama |
+| AI Agents | LangChain, CrewAI, AutoGPT |
+| RAG/Vector | Pinecone, Chroma, FAISS |
 
 ## 🎯 Learning Path
 
-1. **Week 1-3**: JavaScript Fundamentals (Chapters 1-15)
-2. **Week 4-5**: TypeScript (Chapters 1-10)
-3. **Week 6-8**: Playwright Fundamentals & Advanced
-4. **Week 9-10**: Page Object Model & BDD
-5. **Week 11-12**: DevOps (Docker, Jenkins, GitHub Actions)
-6. **Week 13-14**: AI-Powered Testing
+| Phase | Weeks | Topics | Labs |
+|-------|-------|--------|------|
+| Foundation | 1-3 | JavaScript Fundamentals | 001-150 |
+| TypeScript | 4-5 | TypeScript Mastery | 151-250 |
+| Playwright | 6-8 | Fundamentals & Advanced | 251-446 |
+| Patterns | 9-10 | POM & BDD | 447-637 |
+| DevOps | 11-12 | Docker, Jenkins, GitHub Actions | 638-907 |
+| AI Testing | 13-14 | AI-Powered Testing | 908-997 |
+| AI Projects | 15-16 | Real-World AI Projects | 998-1087 |
+| Modern | 17-18 | Modern Testing Patterns | 1088-1177 |
+| Cloud | 19-20 | Cloud & Infrastructure | 1178-1267 |
+| AI Agents | 21-22 | AI Agents for Testing | 1268-1357 |
+| Career | 23-24 | Interview Prep & Career | 1358-1447 |
+
+## 🏆 Career Paths
+
+| Role | Required Sections | Salary Range |
+|------|-------------------|--------------|
+| QA Engineer | 01-06 | $50K - $80K |
+| SDET | 01-10 | $80K - $120K |
+| Senior SDET | 01-14 | $120K - $160K |
+| Test Architect | All | $160K - $250K+ |
 
 ## 📄 License
 
@@ -176,7 +277,18 @@ Feel free to submit issues and enhancement requests!
 
 ---
 
-**Total: 997 Labs | 107 Chapters | 107 Chapter Notes**
+## 📊 Course Statistics
 
-Built with ❤️ for Test Automation Engineers
+| Metric | Count |
+|--------|-------|
+| Total Labs | 1447 |
+| Total Chapters | 157 |
+| Total Sections | 15 |
+| Chapter Notes | 157 |
+| AI Projects | 10 |
+| Interview Questions | 90+ |
+
+**Built with ❤️ for Test Automation Engineers**
+
+*Last Updated: January 2026*
 
